@@ -1,0 +1,698 @@
+/*
+ * ==================================================
+ * 全局主题变量
+ * ==================================================
+ * --side-bar-bg-color：侧边栏等浅色面板的背景色。
+ * --control-text-color：界面控件中的次要文字颜色。
+ * 这些变量主要供 Typora 的界面和插件复用，便于统一调整主题色。
+ */
+:root {
+    --side-bar-bg-color: #fcffd3;   /* 侧边栏背景色 */
+    --control-text-color: #545454;     /* 侧边栏文字颜色 */
+    --active-file-bg-color: #f9f9f9; /* 当前标题背景颜色 */
+    --item-hover-bg-color: #f9f9f9; /* 侧边栏项目悬停背景颜色 */
+}
+
+/*
+ * 导出模式下通过外部 URL 加载 Open Sans。
+ * 仅在 Typora 导出页面时启用，离线预览优先使用本地 @font-face 字体。
+ */
+@include-when-export url(https://fonts.googleapis.com/css?family=Open+Sans:400italic,700italic,700,400&subset=latin,latin-ext);
+
+/* Open Sans 常规字重：local() 优先使用系统已安装字体，未找到时再加载本地 WOFF2 文件。 */
+@font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: normal;
+    src: local('Open Sans Regular'), local('OpenSans-Regular'), url('./github/open-sans-v17-latin-ext_latin-regular.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* Open Sans 常规斜体：用于 Markdown 中的 *斜体* 和 <em>。 */
+  @font-face {
+    font-family: 'Open Sans';
+    font-style: italic;
+    font-weight: normal;
+    src: local('Open Sans Italic'), local('OpenSans-Italic'), url('./github/open-sans-v17-latin-ext_latin-italic.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* Open Sans 粗体：用于 Markdown 中的 **粗体**、标题和其他 bold 语义。 */
+  @font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: bold;
+    src: local('Open Sans Bold'), local('OpenSans-Bold'), url('./github/open-sans-v17-latin-ext_latin-700.woff2') format('woff2'); 
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* Open Sans 粗斜体：用于同时要求斜体和粗体的文本。unicode-range 限制各字符集只在需要时下载或匹配。 */
+  @font-face {
+    font-family: 'Open Sans';
+    font-style: italic;
+    font-weight: bold;
+    src: local('Open Sans Bold Italic'), local('OpenSans-BoldItalic'), url('./github/open-sans-v17-latin-ext_latin-700italic.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD, U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+
+/*
+ * ==================================================
+ * 页面基础排版
+ * ==================================================
+ * 根字号决定 1rem、标题 em 单位和其他相对长度的基础基准。
+ * -webkit-font-smoothing 让 macOS/Chromium 上的字体边缘更平滑。
+ */
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 正文字体依次回退：Open Sans -> 系统通用字体；Segoe UI Emoji 单独保证 Emoji 字形。 */
+body {
+    font-family: "Open Sans","Clear Sans", "Helvetica Neue", Helvetica, Arial, 'Segoe UI Emoji', sans-serif;
+    color: rgb(51, 51, 51);
+    line-height: 1.6;
+    background-color: #feffe4;
+}
+
+/*
+ * ==================================================
+ * 编辑区/文章版心
+ * ==================================================
+ * #write 是 Typora 渲染后的 Markdown 内容容器。
+ * 通过居中版心、固定内边距与响应式最大宽度，形成类 GitHub 阅读体验。
+ */
+#write {
+    max-width: 860px;
+  	margin: 0 auto;
+  	padding: 30px;
+    padding-bottom: 100px;
+}
+
+/* 宽屏（至少 1400px）下放宽版心至 1024px，充分利用水平空间。 */
+@media only screen and (min-width: 1400px) {
+	#write {
+		max-width: 1024px;
+	}
+}
+
+/* 超宽屏（至少 1800px）下进一步放宽版心至 1200px，避免过窄的阅读列。 */
+@media only screen and (min-width: 1800px) {
+	#write {
+		max-width: 1200px;
+	}
+}
+
+/* 编辑区首个列表若紧贴文档顶部，保留首屏顶部间距。 */
+#write > ul:first-child,
+#write > ol:first-child{
+    margin-top: 30px;
+}
+
+/*
+ * ==================================================
+ * 链接与标题
+ * ==================================================
+ * 链接沿用 GitHub 风格的蓝色。
+ * 标题使用相对定位和可见间距，便于 Typora 在编辑时定位锚点。
+ */
+a {
+    color: #4183C4;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    position: relative;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    line-height: 1.4;
+    cursor: text;
+}
+h1:hover a.anchor,
+h2:hover a.anchor,
+h3:hover a.anchor,
+h4:hover a.anchor,
+h5:hover a.anchor,
+h6:hover a.anchor {
+    text-decoration: none;
+}
+h1 tt,
+h1 code {
+    font-size: inherit;
+}
+h2 tt,
+h2 code {
+    font-size: inherit;
+}
+h3 tt,
+h3 code {
+    font-size: inherit;
+}
+h4 tt,
+h4 code {
+    font-size: inherit;
+}
+h5 tt,
+h5 code {
+    font-size: inherit;
+}
+h6 tt,
+h6 code {
+    font-size: inherit;
+}
+/* 一级标题：最强视觉层级，底部分割线为标题与正文建立分区。 */
+h1 {
+    font-size: 2.25em;
+    line-height: 1.2;
+    border-bottom: 1px solid #eee;
+}
+/* 二级标题：次强视觉层级，同样使用浅色底部分割线。 */
+h2 {
+    font-size: 1.75em;
+    line-height: 1.225;
+    border-bottom: 1px solid #eee;
+}
+
+/*
+ * 导出打印时取消 H1/H2 底边线，并通过伪元素修补分页后的标题位置。
+ * 此规则当前被注释，因此不影响日常编辑和浏览器导出。
+ */
+/*@media print {
+    .typora-export h1,
+    .typora-export h2 {
+        border-bottom: none;
+        padding-bottom: initial;
+    }
+
+    .typora-export h1::after,
+    .typora-export h2::after {
+        content: "";
+        display: block;
+        height: 100px;
+        margin-top: -96px;
+        border-top: 1px solid #eee;
+    }
+}*/
+
+h3 {
+    font-size: 1.5em;
+    line-height: 1.43;
+}
+/* H4：缩小字号并沿用通用标题的粗体、行高和上下间距。 */
+h4 {
+    font-size: 1.25em;
+}
+/* H5：与正文同字号，仅通过粗体和标题间距形成层级区分。 */
+h5 {
+    font-size: 1em;
+}
+/* H6：与正文同字号，使用灰色文字形成视觉上最弱的标题层级。 */
+h6 {
+   font-size: 1em;
+    color: #777;
+}
+
+/*
+ * ==================================================
+ * 段落、引用、列表、分割线与表格
+ * ==================================================
+ * 以下规则统一 Markdown 块级元素的上下间距，并处理列表嵌套和表格边框。
+ */
+p,
+blockquote,
+ul,
+ol,
+dl,
+table{
+    margin: 0.8em 0;
+}
+li>ol,
+li>ul {
+    /* 列表内部的嵌套子列表不额外增加外边距，避免层级间距过大。 */
+    margin: 0 0;
+}
+hr {
+    /* height、padding 和 overflow 用于创建稳定的水平分割线，不允许分割线参与行内内容溢出。 */
+    height: 2px;
+    padding: 0;
+    margin: 16px 0;
+    background-color: #e7e7e7;
+    border: 0 none;
+    overflow: hidden;
+    box-sizing: content-box;
+}
+
+li p.first {
+    /* 源码模式中首段可能由编辑器包裹为 li 下的行内块，内联显示可避免多余换行。 */
+    display: inline-block;
+}
+ul,
+ol {
+    /* 与常见 Markdown 编辑器保持一致：列表左侧缩进 30px。 */
+    padding-left: 30px;
+}
+ul:first-child,
+ol:first-child {
+    /* 文件开头的第一个列表不叠加默认首段外边距。 */
+    margin-top: 0;
+}
+ul:last-child,
+ol:last-child {
+    /* 文件结尾的最后一个列表不保留额外下外边距。 */
+    margin-bottom: 0;
+}
+blockquote {
+    /* 左侧竖线表示引用层级，柔和的灰色文字降低视觉权重。 */
+    border-left: 4px solid #dfe2e5;
+    padding: 0 15px;
+    color: #777777;
+}
+blockquote blockquote {
+    padding-right: 0;
+}
+table {
+    /* word-break: initial 保留浏览器默认断词策略，避免修改普通表格单元格的换行语义。 */
+    padding: 0;
+    word-break: initial;
+}
+table tr {
+    border: 1px solid #dfe2e5;
+    margin: 0;
+    padding: 0;
+}
+table tr:nth-child(2n),
+thead {
+    /* 偶数行和表头使用浅灰背景，提升长表格的横向可读性。 */
+    background-color: #f8f8f8;
+}
+table th {
+    font-weight: bold;
+    border: 1px solid #dfe2e5;
+    border-bottom: 0;
+    margin: 0;
+    padding: 6px 13px;
+}
+table td {
+    border: 1px solid #dfe2e5;
+    margin: 0;
+    padding: 6px 13px;
+}
+table th:first-child,
+table td:first-child {
+    /* 首列不附加额外的顶部间距。 */
+    margin-top: 0;
+}
+table th:last-child,
+table td:last-child {
+    /* 末列不附加额外的底部间距。 */
+    margin-bottom: 0;
+}
+
+/*
+ * ==================================================
+ * 行内代码、代码块与代码编辑组件
+ * ==================================================
+ * 行内 code/tt 与围栏代码块共用边框和圆角，
+ * 再由各自规则调整背景色、间距和字号。
+ */
+.CodeMirror-lines {
+    padding-left: 4px;
+}
+
+.code-tooltip {
+    /* 代码提示框使用轻微阴影和顶部描边，强调浮层但不过分突兀。 */
+    box-shadow: 0 1px 1px 0 rgba(0,28,36,.3);
+    border-top: 1px solid #eef2f2;
+}
+
+.md-fences,
+code,
+tt {
+    border: 1px solid #e7eaed;
+    background-color: #f8f8f8;
+    border-radius: 3px;
+    padding: 0;
+    padding: 2px 4px 0px 4px;
+    font-size: 0.9em;
+}
+
+code {
+    /* 行内代码使用略浅于围栏代码的灰色背景，便于与正文区分。 */
+    background-color: #f3f4f4;
+    padding: 0 2px 0 2px;
+}
+
+.md-fences {
+    margin-bottom: 15px;
+    margin-top: 15px;
+    padding-top: 8px;
+    padding-bottom: 6px;
+}
+
+/* 任务列表复选框仅向左偏移，不改变复选框本身尺寸或交互行为。 */
+.md-task-list-item > input {
+  /* 负左边距让任务复选框对齐任务项的文本起始位置。 */
+  margin-left: -1.3em;
+}
+
+/* 打印时缩小基准字号，并避免代码块被分页切开。 */
+@media print {
+    html {
+        font-size: 13px;
+    }
+    pre {
+        page-break-inside: avoid;
+        word-wrap: break-word;
+    }
+}
+
+.md-fences {
+	background-color: #f8f8f8;
+}
+#write pre.md-meta-block {
+    /* YAML Front Matter：以柔和灰色面板展示文档元数据。 */
+	padding: 1rem;
+    font-size: 85%;
+    line-height: 1.45;
+    background-color: #f7f7f7;
+    border: 0;
+    border-radius: 3px;
+    color: #777777;
+    margin-top: 0 !important;
+}
+
+.mathjax-block>.code-tooltip {
+    /* 将公式底部的代码提示框位置轻微抬起，避免遮挡公式基线。 */
+	bottom: .375rem;
+}
+
+.md-mathjax-midline {
+    /* MathJax 中线背景与页面相近，减少公式与正文之间的视觉割裂。 */
+    background: #fafafa;
+}
+
+#write>h3.md-focus:before{
+    /* H3 编辑光标聚焦标记相对版心向左偏移，并以相应标题高度校准垂直位置。 */
+	left: -1.5625rem;
+	top: .375rem;
+}
+#write>h4.md-focus:before{
+    /* H4 聚焦标记使用更小的垂直偏移，以匹配较小的标题行高。 */
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+#write>h5.md-focus:before{
+    /* H5 聚焦标记保持与 H4 相同的左侧偏移，专注于字号差异导致的垂直校准。 */
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+#write>h6.md-focus:before{
+    /* H6 聚焦标记使用与小标题一致的左侧和垂直偏移。 */
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+.md-image>.md-meta {
+    /* 图片元数据使用圆角小字；注释中的边框规则保留为可选样式，当前不启用。 */
+    /*border: 1px solid #ddd;*/
+    border-radius: 3px;
+    padding: 2px 0px 0px 4px;
+    font-size: 0.9em;
+    color: inherit;
+}
+
+.md-tag {
+    /* 标签使用浅灰色并保持完全不透明，避免编辑界面中标签过于暗淡。 */
+    color: #a7a7a7;
+    opacity: 1;
+}
+
+.md-toc { 
+    /* 为目录内容预留上下间距，保持目录与正文的呼吸感。 */
+    margin-top:20px;
+    padding-bottom:20px;
+}
+
+.sidebar-tabs {
+    /* Typora 侧栏标签页不使用额外底边线，由界面自身提供分隔。 */
+    border-bottom: none;
+}
+
+#typora-quick-open {
+    /* 快速打开面板：描边与浅灰背景让弹出面板与编辑区有清晰区分。 */
+    border: 1px solid #ddd;
+    background-color: #f8f8f8;
+}
+
+#typora-quick-open-item {
+    /* 快速打开列表项使用不同灰度边框，提供层次化的分组效果。 */
+    background-color: #FAFAFA;
+    border-color: #FEFEFE #e5e5e5 #e5e5e5 #eee;
+    border-style: solid;
+    border-width: 1px;
+}
+
+/*
+ * ==================================================
+ * Typora 专用界面与交互状态
+ * ==================================================
+ * 以下规则覆盖专注模式、侧栏、菜单、偏好设置等 Typora 原生控件。
+ */
+/** 专注模式：降低未聚焦引用块的左侧竖线可见度，突出当前编辑区域。 */
+.on-focus-mode blockquote {
+    border-left-color: rgba(85, 85, 85, 0.12);
+}
+
+header, .context-menu, .megamenu-content, footer{
+    /* 原生应用界面使用 Segoe UI 优先的无衬线字体，不继承 Markdown 正文的 Open Sans 字形。 */
+    font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.file-node-content:hover .file-node-icon,
+.file-node-content:hover .file-node-open-state{
+    /* 鼠标悬停侧栏文件时才显示文件图标和展开状态，保持默认界面整洁。 */
+    visibility: visible;
+}
+
+.file-node-content:hover,
+.file-node-content:hover *,
+#outline-content .outline-item:hover,
+#outline-content .outline-item:hover * {
+    /* 鼠标悬停时文字颜色 */
+    color: #000000 !important;
+}
+
+.file-tree-node:hover > .file-node-background,
+.file-list-item:hover .file-node-content {
+    background-color: var(--item-hover-bg-color) !important;
+}
+
+.file-tree-node.active > .file-node-background {
+    background-color: var(--active-file-bg-color) !important;
+}
+
+#outline-content .outline-item {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#outline-content .outline-item::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: -30px;
+    bottom: 0;
+    left: -30px;
+    pointer-events: none;
+}
+
+#outline-content .outline-item:hover::before {
+    background-color: var(--item-hover-bg-color);
+}
+
+#outline-content .outline-item-active::before {
+    background-color: var(--active-file-bg-color);
+}
+
+#outline-content .outline-item:hover::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: -100vw;
+    bottom: 0;
+    left: 0;
+    background-color: var(--item-hover-bg-color);
+    pointer-events: none;
+}
+
+.mac-seamless-mode #typora-sidebar {
+    /* macOS 无缝模式下，侧栏同时使用变量和回退色，保证主题切换兼容性。 */
+    background-color: #fafafa;
+    background-color: var(--side-bar-bg-color);
+}
+
+.md-lang {
+    /* 代码块语言标记使用暖棕色，以区别于普通行内代码和标签。 */
+    color: #b4654d;
+}
+
+/*.html-for-mac {
+    --item-hover-bg-color: #E6F0FE;
+}*/
+
+#md-notification .btn {
+    /* 通知按钮移除默认边框，由通知容器统一控制外观。 */
+    border: 0;
+}
+
+.dropdown-menu .divider {
+    /* 下拉菜单分割线降低透明度，呈现柔和的分组边界。 */
+    border-color: #e5e5e5;
+    opacity: 0.4;
+}
+
+.ty-preferences .window-content {
+    /* 偏好设置窗口内容区使用浅灰背景，与侧栏保持视觉一致。 */
+    background-color: #fafafa;
+}
+
+.ty-preferences .nav-group-item.active {
+    /* 偏好设置中的选中导航项使用白字和深灰底，形成明确的激活状态。 */
+    color: white;
+    background: #999;
+}
+
+.ty-preferences .nav-group-item:not(.active):hover {
+    color: #333;
+    background-color: #e6e6e6;
+}
+
+.menu-item-container a.menu-style-btn {
+    /* 菜单样式按钮叠加从不透明白到透明白的线性渐变，模拟轻微立体感。 */
+    background-color: #f5f8fa;
+    background-image: linear-gradient( 180deg , hsla(0, 0%, 100%, 0.8), hsla(0, 0%, 100%, 0)); 
+}
+
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {    
+    color: #780000;     /* 标题颜色 */
+}
+
+#write hr {
+    background-color: #ffae00;  /* 分割线颜色 */
+}
+
+#write strong,
+#write b {    
+    color: #009f00;     /* 粗体颜色 */
+}
+
+#write em,
+#write i {    
+    color: #8b00b5;     /* 斜体颜色 */
+}
+
+#write mark {
+    background-color: #fbfd5c; /* 高亮背景色 */ 
+    color: #000000;   
+}
+
+#write code {
+    color: #ff0000;     /* 行内代码颜色 */ 
+}
+
+#write u {    
+    color: #1100ff;     /* 下划线颜色 */
+}
+
+#write {
+    color: #000000;     /* 普通字符颜色 */
+}
+
+#write table thead th {
+    background-color: #dbeddb;      /* 表头颜色 */
+}
+#write table tbody tr:nth-child(even) td {
+    background-color: #dbeddb;      /* 表格偶数行颜色 */
+}
+
+#write blockquote {
+    background-color: #ffecec;      /* 引用块颜色 */
+}
+
+/*
+ * =====================================
+ *            代码块设置
+ * =====================================
+ */
+
+#write .md-fences {
+    background-color: #fcf9e7; /* 代码块背景色 */
+    border-color: #000000;     /* 代码块边框色 */
+}
+
+.CodeMirror-gutters {        
+    border-right: 2px solid #d0d7de;    /* 行号区域右侧边框。 */
+}
+
+.CodeMirror.cm-s-inner .CodeMirror-linenumber {
+    color: #767676;     /* 行号文字 */
+}
+
+.CodeMirror.cm-s-inner,
+.CodeMirror.cm-s-inner * {    
+    color: #000000;            /* 编辑器主体文字颜色 */
+}
+
+.CodeMirror div.CodeMirror-cursor {
+    border-left: 2px solid #0004ff !important; /* 光标颜色 */
+}
+
+.CodeMirror-selected,
+.CodeMirror-selectedtext {
+    background-color: #e4e3fe !important; /* 代码选中背景色 */
+}
+
+/*
+ * =====================================
+ *            代码颜色设置
+ * =====================================
+ */
+.cm-s-inner .cm-keyword{
+    color: #ff00bb;     /* 关键字 */
+}
+.cm-s-inner .cm-meta {
+    color: #ff7b00; /* 元信息 */
+}
+.cm-s-inner .cm-tag {
+    color: #008c4d; /* 标记语言标签 */
+}
+.cm-s-inner .cm-operator {
+    color: #0000ff;     /* 运算符颜色 */
+}
+
+
+/* 数字、布尔值、null 等原子常量 */
+.cm-s-inner .cm-number,
+.cm-s-inner .cm-atom {
+    color: #1dae00;
+}
+
+.cm-s-inner .cm-string,
+.cm-s-inner .cm-string-2 {
+    color: #ff0000; /* 字符串 */
+}
+
+.cm-s-inner .cm-comment,
+.cm-s-inner.cm-comment {
+    color: #8b949e; /* 注释 */
+}
